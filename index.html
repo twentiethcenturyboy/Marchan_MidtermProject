@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <title>Login Page</title>
+</head>
+
+<body id="login_page">
+    <h1 class="main_logo">music is drugs</h1><br>
+
+    <div id="login"></div>
+    <div id="signup"></div>
+
+    <div id="login-section">
+      <form onsubmit="goToPage(event)">
+        <h2>Login</h2>
+        <hr>
+        <label for="email">Email: </label><br>
+        <input type="email" id="login-email" name="email" placeholder="Enter your email" required><br>
+        
+        <label for="password">Password: </label><br>
+        <div class="password-field">
+          <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+          <button type="button" class="eye-button">
+            <i class="fa-solid fa-eye"></i></button></div>
+        
+        <div class="remember-me">
+          <input type="checkbox">
+          <label><p>Remember&nbsp;Me</p></label>
+        </div>
+
+        
+        <button type="submit">Login</button><br><br>
+        
+        <button type="button" class="continue" 
+          onclick="window.location.href='https://accounts.google.com/signin';">
+          <i class="fa-brands fa-google"></i> Continue with Google</button><br>
+        <button type="button" class="continue" 
+          onclick="window.location.href='https://www.facebook.com/login.php';">
+          <i class="fa-brands fa-facebook"></i> Continue with Facebook</button><br>
+        <button type="button" class="continue" 
+          onclick="window.location.href='https://accounts.spotify.com/en/login';">
+          <i class="fa-brands fa-spotify"></i> Continue with Spotify</button>
+        
+        <div class="switch-link">
+          <p>No account? <a href="#signup">Register here</a></p>
+        </div>
+
+      </form>
+    </div>
+    
+    <div id="signup-section">
+      <form  onsubmit="goToPage_signup(event)">
+        <h2>Create an Account</h2>
+        <hr>
+        <label for="name">Username: </label><br>
+        <input type="text" id="signup-username" placeholder="Enter your username" required><br>
+        <label for="email">Email: </label><br>
+        <input type="email" id="signup-email" name="email" placeholder="Enter your email" required><br>
+
+        <label for="password">Password: </label><br>
+        <div class="password-field">
+          <input type="password" id="signup-password" name="password" placeholder="Enter your password" required>
+          <button type="button" class="eye-button">
+            <i class="fa-solid fa-eye"></i></button></div><br>
+        
+        <label for="password">Confirm Password: </label><br>
+        <div class="password-field">
+          <input type="password" id="confirmpassword" name="confirmpassword" placeholder="Confirm password" required>
+          <button type="button" class="eye-button">
+            <i class="fa-solid fa-eye"></i></button></div><br>
+        <small id="passwordError" style="color:red; display:none;">
+          Passwords do not match. </small>
+
+        <button type="submit">Sign Up</button><br><br>
+        
+        
+        <button type="button" class="continue" 
+          onclick="window.location.href='https://accounts.google.com/signin';">
+          <i class="fa-brands fa-google"></i> Sign up with Google</button><br>
+        <button type="button" class="continue" 
+          onclick="window.location.href='https://www.facebook.com/login.php';">
+          <i class="fa-brands fa-facebook"></i> Sign up with Facebook</button><br>
+        <button type="button" class="continue" 
+          onclick="window.location.href='https://accounts.spotify.com/en/login';">
+          <i class="fa-brands fa-spotify"></i> Sign up with Spotify</button>
+
+        <div class="switch-link">
+          <p>Already have an account? <a href="#login">Login here</a></p>
+        </div>
+
+      </form>
+    </div>
+
+    <script>
+      function goToPage() {
+        event.preventDefault(); 
+
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value.trim();
+
+        if (!email || !password) {
+          return false;}
+
+        window.location.href = "homepage.html";}
+        
+      function goToPage_signup() {
+        event.preventDefault(); 
+
+        const email = document.getElementById("signup-email").value.trim();
+        const username = document.getElementById("signup-username").value.trim();
+        const password = document.getElementById("signup-password").value.trim();
+        const confirmpassword = document.getElementById("confirmpassword").value.trim();
+        const errorMessage = document.getElementById("passwordError");
+
+        if (!email || !username || !password || !confirmpassword) {
+          return false;}
+        
+        if (password !== confirmpassword) {
+          errorMessage.style.display = "block";
+          return false;}
+        else{
+          errorMessage.style.display = "none";}
+
+        window.location.href = "homepage.html";}
+
+
+      
+      /*FOR SHOWING & HIDING PASSWORD*/
+      document.querySelectorAll(".password-field").forEach(field => {
+      const input = field.querySelector("input");
+      const toggle = field.querySelector("button");
+
+      toggle.addEventListener("click", () => {
+      const isHidden = input.type === "password";
+      input.type = isHidden ? "text" : "password";
+
+      toggle.innerHTML = isHidden 
+        ? '<i class="fa-solid fa-eye-slash"></i>'
+        : '<i class="fa-solid fa-eye"></i>';});});
+
+    </script>
+
+</body>
+
+</html>

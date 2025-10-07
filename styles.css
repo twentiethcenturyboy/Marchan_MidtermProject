@@ -1,0 +1,645 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing: border-box;
+
+  font-family: 'Courier New', Courier, monospace;
+  color: rgb(0, 204, 255);
+}
+
+body{
+  margin-bottom: 60px;
+}
+
+.main_logo{
+  background: linear-gradient(to right, #ff0080, #00bfff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; 
+  background-clip: text;
+  color: transparent;
+
+  text-align: center;
+  font-size: 4rem;
+  margin: 10px;
+}
+
+/*LOGIN PAGE*/
+#login_page{
+  background: url(images/bg1.png);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+
+  display: flex;
+  justify-content: center; 
+  align-items: center; 
+  min-height: 100vh;
+  flex-direction: column;
+
+  font-size: 1.2rem;
+}
+
+#login-section,
+#signup-section {
+  display: none;
+}
+
+#login:target ~ #login-section,
+  #signup:target ~ #signup-section {
+    display: block;
+  }
+
+body:not(:has(:target)) #login-section {
+  display: block;
+}
+
+
+form{
+  text-align: center;
+  margin: 1rem;
+  border: 2px solid ;
+  border-image: 
+  linear-gradient(to right, rgb(0, 204, 255), rgba(87, 2, 81, 0.637)) 2;
+  padding: 2rem;
+  background-color: rgba(248, 33, 202, 0.034);
+}
+
+form hr{
+  border: none;
+  height: 3px;
+  margin-top: 5px;
+  margin-bottom: 30px;
+  background: linear-gradient(to right, #ff0080, #00bfff);
+}
+
+form label{
+  color: rgb(161, 10, 116);
+}
+
+form h2{
+  font-size: 1.5rem;
+}
+
+form input{
+  padding: 10px 15px;
+  margin: 10px;
+  width: 100%;
+  display: block;
+  color: white;
+  background-color: rgba(87, 2, 81, 0.185);
+  border-color: #00bfff;
+}
+
+
+/*See/Hide Password*/
+.eye-button{
+  background:none; 
+  border:none; 
+  width: 1%;
+  margin: 0px;
+  padding: 10px;
+  cursor:pointer; 
+  font-size:18px;
+  text-align: right;
+}
+
+.password-field{
+  display: flex;
+}
+/*end see/hide password*/
+
+form button{
+  padding: 10px;
+  margin: 10px;
+  width: 100%;
+  background: linear-gradient(to right, rgb(0, 204, 255), rgba(87, 2, 81, 0.637));
+  border-color:rgb(127, 224, 248);
+  border-radius: 1rem;
+
+  font-size: 1rem;
+  color: white;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+form button i{
+  color: white;
+}
+
+.remember-me{
+  max-width: fit-content;
+  align-items: center;
+  display: flex;
+  gap: 0;
+  font-size: 1rem;
+  color: white;
+}
+
+.remember-me input[type="checkbox"]{
+  transform: scale(0.9);
+  vertical-align: center;
+  margin-bottom: 10px;
+}
+
+.switch-link p{
+  margin-top: 15px;
+  font-size: 0.8rem;
+  color: white;
+}
+
+.switch-link a{
+  color: #0ff;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+
+/*NAV BAR*/
+nav{
+  display: flex;  
+  justify-content: space-between;
+  padding: 5px;
+  align-items: center;
+  background: linear-gradient(to top, rgb(7, 7, 7), rgb(32, 32, 32));
+  border-bottom: 3px solid;
+  border-image: 
+  linear-gradient(to right, rgb(0, 204, 255), rgb(87, 2, 81)) 2;
+}
+
+nav #logo{
+  display: flex;
+}
+
+nav .main_logo{
+  text-align: inherit;
+  margin-left: 20px;
+  vertical-align: center;
+}
+
+nav img{
+  width: 10%;
+  height: fit-content;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+nav ul a{
+  font-size: 1.5rem;
+  color:#00bfff;
+  text-decoration: none;
+  border: 2px solid;
+  border-image: 
+  linear-gradient(to right, rgb(0, 204, 255), rgb(87, 2, 81)) 2;
+  padding: 5px 10px;
+  margin: 0px 10px;
+
+  transition: all 0.5s ease-in-out;
+}
+
+nav ul a:hover{
+  color:#ffffff;
+  background: linear-gradient(to right, #ed2788, #740645);
+}
+
+
+
+/*HOMEPAGE*/
+#homepage{
+  background: url(images/bg1.png);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+#artists{
+  text-align: center;
+  margin: 30px;
+  padding: 20px;
+}
+
+#artists h2{
+  text-align: center;
+  margin-bottom: 50px;
+  color: white;
+  text-shadow: 
+    3px 0 red,
+    -3px 0 cyan;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5%;
+  justify-items: center;
+}
+
+.card {
+  display: flex;
+  max-width: 300px;  
+
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  
+
+  background-color: rgb(12, 12, 12);
+  border: 2px solid;
+  border-image: 
+    linear-gradient(to right, rgb(0, 204, 255), rgb(87, 2, 81)) 2;
+  border-radius: 5px;
+
+  transition: all 0.2s ease-in-out;
+  height: auto;
+}
+
+.card img {
+  width: 100%;   
+  height: auto;     
+  object-fit: cover; 
+  display: block;
+}
+
+.card iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+
+
+#homepage #artists .grid .card{
+  max-width: 400px;
+  height: auto;
+}
+
+#homepage .card:hover{ 
+  font-size: larger;
+  box-shadow: 
+    0 0 5px #00bfff,
+    0 0 10px #00bfff, 
+    0 0 20px #00bfff, 
+    0 0 40px #ff0080,  
+    0 0 60px #ff0080,
+    0 0 80px #ff0080;
+}
+
+#homepage .card a {
+  text-decoration: none;
+}
+
+.card h3{
+  background: linear-gradient(to bottom, #ff0080, #00bfff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; 
+  background-clip: text;
+  color: transparent;
+
+  vertical-align: center;
+  word-wrap: break-word; 
+  white-space: normal;  
+  overflow-wrap: break-word;
+  
+  padding: 5px 0px;
+}
+
+#music_def{
+  max-width: 40%;
+  display: inline-block;
+  text-align: left;  
+  list-style-position: inside; 
+  
+  color: white;
+  background-color: rgba(0, 0, 0, 0.349);
+  padding: 10px;
+  border: 2px groove white ;
+  border-radius: 10px;
+  margin: 50px;
+}
+
+#music_def dt h2{
+  color: white;
+  text-shadow:
+    0 0 3px #0ff, 
+    0 0 8px #0ff, 
+    0 0 15px #0ff, 
+    0 0 30px #0ff, 
+    0 0 70px #0ff;
+}
+
+#music_def dd{
+  color: white;
+  font-size: 1rem;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+
+/*SONGPAGES FORMAT*/
+.main-section{
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.artist_background{
+  display: flex;
+  flex-direction: column;
+
+  border: 4px solid;
+  border-image: 
+  linear-gradient(to right, rgb(0, 204, 255), rgb(87, 2, 81)) 2;
+
+  max-width: 30%; 
+  margin-left: 50px;
+  margin-right: 50px;
+
+  border-radius: 8px;
+}
+
+.artist_background img{
+  max-width: 80%;
+  height: auto;
+  margin-top: 8px;
+  border-radius: 5px;
+  box-shadow:
+    0 0 3px #0ff, 
+    0 0 8px #0ff, 
+    0 0 15px #0ff, 
+    0 0 30px #0ff, 
+    0 0 70px #0ff;
+  transition: all 0.5s ease-in-out;
+}
+
+.artist_background img:hover{
+  max-width: 90%;
+}
+
+#artist-image{
+  text-align: center;
+  background-color: #242424;
+}
+
+.artist_background h2{
+  margin-bottom: 10px;
+  padding: 5px 0px;
+  background-color: #181818;
+  text-align: center;
+  border-radius: 5px;
+}
+
+.artist-info{
+  font-size: 0.9rem;
+  background-color: rgba(33, 34, 34, 0.555);
+  padding: 15px;
+}
+
+.artist-info p{
+  font-family: monospace;
+  color: white;
+}
+
+.songpage .main-section .grid .card{
+  max-height: 210px;
+}
+
+.songpage{
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.5rem;
+}
+
+/*BG Images*/
+#tv-girl{
+  background: url(images/tv-girl2.jpg);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+}
+#cup-of-joe{
+  background: url(images/cup_of_joe2.jpg);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+}
+#cavetown{
+  background: url(images/cavetown2.jpg);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+}
+
+
+
+.card iframe {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+  margin: 5px;
+}
+
+.songpage .card{
+  max-width: 100%; 
+  max-height: 100%;
+}
+
+.songpage .grid{
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.artist-name{
+  font-size: 5rem;
+  letter-spacing: 10px;
+  text-align: center;
+  margin: 20px;
+
+  color: #0ff;
+  -webkit-text-stroke: 1px whitesmoke;
+  text-shadow:
+    0 0 3px #0ff, 
+    0 0 8px #0ff, 
+    0 0 15px #0ff, 
+    0 0 30px #0ff, 
+    0 0 70px #0ff;
+  font-weight: bold;
+}
+
+#cup-of-joe .artist-name{
+  color: rgb(255, 72, 0);
+  text-shadow:
+    0 0 3px rgb(255, 72, 0), 
+    0 0 8px rgb(255, 72, 0), 
+    0 0 15px rgb(255, 72, 0), 
+    0 0 30px rgb(255, 72, 0), 
+    0 0 70px rgb(255, 72, 0);
+}
+
+/*About Dev*/
+#about-dev{
+  background: url(images/bg1.png);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.big-container{
+  display: flex;
+}
+
+.about-me{
+  padding: 50px;
+  gap: 50px;
+  text-align: left;
+}
+
+.dev-name{
+  color: #0ff;
+  -webkit-text-stroke: 1px whitesmoke;
+  text-shadow:
+    0 0 3px #0ff, 
+    0 0 8px #0ff, 
+    0 0 15px #0ff, 
+    0 0 30px #0ff, 
+    0 0 70px #0ff;
+  font-weight: bold;
+
+  font-size: 5rem;
+  letter-spacing: 2px;
+  text-align: left;
+  margin-bottom: 20px;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.profile_pic img{
+  max-width: 300px;
+  max-height: auto;
+  margin: 20px 20px 0px 20px;
+  border-radius: 100px;
+  border: 5px ridge rgb(156, 113, 138);
+}
+
+.about-me-section{
+  padding: 30px;
+  background-color: #5a2e5e50;
+  margin: 20px 0px;
+
+  border: 2px ridge;
+  border-image: 
+  linear-gradient(to right, rgb(0, 204, 255), rgb(87, 2, 81)) 2;
+}
+
+.about-me-section ul li{
+  color: #daf1f8;
+  font-family: 'Times New Roman', Times, serif;
+  margin-left: 30px;
+}
+
+.about-me-section hr{
+  margin: 10px 0;
+  border: 2px dotted #00bfff;
+}
+
+
+
+
+
+/*RESPONSIVE!!!!!*/
+
+/*4 Phones*/
+@media (max-width: 480px){
+  /*FOR NAV BAR*/
+  nav .main_logo{
+    font-size: 2rem;
+  }
+  nav{
+    flex-direction: column;
+    padding-bottom: 20px;
+  }
+  nav ul a{
+    font-size: 1rem;
+  }
+
+  /*FOR MY Cards and Songpage*/
+  .grid, .main-section .grid{
+    grid-template-columns: 1fr;
+  }
+  .artist-name{
+    font-size: 3.5rem;
+  }
+  .big-container, .main-section{
+    flex-direction: column;
+  }
+  .artist_background{
+    max-width: 100%;
+  }
+  .dev-name{
+    font-size: 4rem;
+  }
+  .card h3{
+    font-size: 1rem;
+    letter-spacing: 2px;
+  }
+}
+
+
+/*4 Tablets and Landscape*/
+@media (min-width: 481px) and (max-width: 1118px){
+  nav{
+    flex-direction: column;
+    padding-bottom: 20px;
+  }
+  nav img{
+    width: 5%;
+    height: fit-content;
+    margin-left: 20%;
+  }
+  nav .main_logo{
+    font-size: 2.4rem;
+    margin-right: 10px;
+  }
+  nav ul a, .logout-button{
+    font-size: 1rem;
+  }
+
+  .main-section .grid{
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .artist-name{
+    font-size: 3.5rem;
+  }
+  .big-container, .main-section{
+    flex-direction: column;
+  }
+  .artist_background{
+    max-width: 100%;
+  }
+  .card h3{
+    font-size: 1rem;
+    letter-spacing: 5px;
+  }
+}
+
+@media (min-width: 1119px) and (max-width: 1500px) {
+  nav .main_logo{
+    font-size: 2.4rem;
+    margin-right: 10px;
+  }
+  nav ul a, .logout-button{
+    font-size: 1rem;
+  }
+
+}
+
+
